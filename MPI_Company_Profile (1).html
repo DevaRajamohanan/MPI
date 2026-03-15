@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PT. Mitra Petani Indonesia — Partnering with Nature Sustainably</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal:        #1A7A6A;
+    --teal-dark:   #145A4E;
+    --teal-light:  #2A9A88;
+    --teal-pale:   #E6F2F0;
+    --red:         #C0392B;
+    --red-dark:    #962D23;
+    --red-pale:    #FAE9E7;
+    --cream:       #F5EFE0;
+    --cream-dark:  #EDE3CF;
+    --cream-mid:   #E0D5BC;
+    --brown:       #6B4F35;
+    --brown-dark:  #4A3728;
+    --brown-light: #9B7B5A;
+    --text:        #2A1F14;
+    --text-mid:    #5A4A38;
+    --text-light:  #8A7A6A;
+    --white:       #FFFFFF;
+    --border:      rgba(107,79,53,0.18);
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--cream); color: var(--text); font-family: 'Montserrat', sans-serif; font-weight: 300; overflow-x: hidden; }
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: var(--cream-dark); }
+  ::-webkit-scrollbar-thumb { background: var(--teal); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 18px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(245,239,224,0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    transition: box-shadow 0.3s;
+  }
+  .nav-logo-top { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 5px; color: var(--teal); }
+  .nav-logo-sub { font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-light); margin-top: 3px; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--text-mid); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta { padding: 10px 24px; background: var(--teal); color: var(--white) !important; transition: background 0.3s !important; }
+  .nav-cta:hover { background: var(--teal-dark) !important; }
+
+  /* HERO */
+  #hero { min-height: 100vh; background: var(--teal-dark); position: relative; overflow: hidden; display: flex; align-items: center; }
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 70% 30%, rgba(42,154,136,0.25) 0%, transparent 50%),
+                radial-gradient(circle at 20% 80%, rgba(192,57,43,0.15) 0%, transparent 40%),
+                linear-gradient(135deg, rgba(20,90,78,0.8) 0%, rgba(26,122,106,0.4) 100%);
+  }
+  .hero-grid-lines {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(245,239,224,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(245,239,224,0.04) 1px, transparent 1px);
+    background-size: 70px 70px;
+  }
+  .hero-left { position: relative; z-index: 2; padding: 120px 80px 120px 80px; max-width: 660px; animation: fadeRight 1.2s ease both; }
+  @keyframes fadeRight { from { opacity:0; transform: translateX(-40px); } to { opacity:1; transform: translateX(0); } }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 9px; letter-spacing: 5px; text-transform: uppercase; color: var(--cream-dark); opacity: 0.8; margin-bottom: 36px; animation: fadeRight 1.2s 0.2s ease both; }
+  .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--red); }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(56px, 7vw, 96px); font-weight: 300; line-height: 0.95; color: var(--cream); margin-bottom: 36px; animation: fadeRight 1.2s 0.35s ease both; }
+  .hero-title .line-red { color: var(--red); font-style: italic; }
+  .hero-desc { font-size: 14px; line-height: 1.9; color: rgba(245,239,224,0.65); max-width: 480px; margin-bottom: 56px; animation: fadeRight 1.2s 0.5s ease both; }
+  .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; animation: fadeRight 1.2s 0.65s ease both; }
+  .btn-primary { padding: 16px 40px; background: var(--red); color: var(--white); text-decoration: none; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; font-weight: 500; transition: background 0.3s; }
+  .btn-primary:hover { background: var(--red-dark); }
+  .btn-outline { padding: 16px 40px; border: 1px solid rgba(245,239,224,0.3); color: var(--cream); text-decoration: none; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; transition: all 0.3s; }
+  .btn-outline:hover { border-color: var(--cream); background: rgba(245,239,224,0.08); }
+  .hero-right { position: absolute; right: 0; top: 0; bottom: 0; width: 42%; display: flex; flex-direction: column; justify-content: flex-end; animation: fadeLeft 1.2s 0.4s ease both; }
+  @keyframes fadeLeft { from { opacity:0; transform: translateX(40px); } to { opacity:1; transform: translateX(0); } }
+  .hero-stats-panel { background: rgba(20,90,78,0.6); backdrop-filter: blur(12px); border-left: 1px solid rgba(245,239,224,0.1); border-top: 1px solid rgba(245,239,224,0.1); padding: 60px 60px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .hero-stat-number { font-family: 'Cormorant Garamond', serif; font-size: 56px; font-weight: 300; color: var(--cream); line-height: 1; }
+  .hero-stat-number span { font-size: 32px; color: var(--red); }
+  .hero-stat-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(245,239,224,0.5); margin-top: 8px; }
+  .tagline-bar { background: var(--red); color: var(--white); font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; letter-spacing: 2px; text-align: center; padding: 18px 40px; }
+
+  /* OFFICES STRIP */
+  .offices-strip { background: var(--teal); padding: 26px 60px; display: flex; align-items: center; gap: 0; overflow: hidden; }
+  .offices-strip-label { font-size: 8px; letter-spacing: 4px; text-transform: uppercase; color: rgba(245,239,224,0.6); white-space: nowrap; padding-right: 48px; border-right: 1px solid rgba(245,239,224,0.2); margin-right: 48px; }
+  .office-pills { display: flex; gap: 12px; flex-wrap: wrap; }
+  .office-pill { display: flex; align-items: center; gap: 8px; padding: 6px 20px; border: 1px solid rgba(245,239,224,0.25); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--cream); }
+  .office-pill-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--red); }
+
+  /* SECTION COMMONS */
+  .section-wrap { max-width: 1400px; margin: 0 auto; padding: 120px 60px; }
+  .section-label { display: inline-flex; align-items: center; gap: 14px; font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: var(--teal); margin-bottom: 20px; }
+  .section-label::before { content: ''; width: 32px; height: 2px; background: var(--red); }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 4vw, 64px); font-weight: 300; color: var(--text); line-height: 1.1; margin-bottom: 16px; }
+  .section-title em { font-style: italic; color: var(--teal); }
+  .teal-rule { width: 60px; height: 3px; background: var(--teal); margin: 28px 0; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; }
+  .about-body { font-size: 14px; line-height: 1.95; color: var(--text-mid); margin-bottom: 20px; }
+  .roles-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+  .role-card { background: var(--white); border-top: 3px solid transparent; padding: 36px 28px; transition: border-color 0.3s, box-shadow 0.3s; cursor: default; }
+  .role-card:hover { border-color: var(--teal); box-shadow: 0 8px 40px rgba(26,122,106,0.1); }
+  .role-card.red-accent:hover { border-color: var(--red); }
+  .role-icon { width: 44px; height: 44px; background: var(--teal-pale); display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 20px; }
+  .role-card.red-accent .role-icon { background: var(--red-pale); }
+  .role-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+  .role-card p { font-size: 12px; line-height: 1.8; color: var(--text-light); }
+
+  /* VISION BAND */
+  .vision-band { background: var(--teal-dark); padding: 100px 60px; text-align: center; position: relative; overflow: hidden; }
+  .vision-band::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(42,154,136,0.3) 0%, transparent 70%); }
+  .vision-band-inner { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+  .vision-band .section-label { color: rgba(245,239,224,0.6); justify-content: center; margin-bottom: 40px; }
+  .vision-band .section-label::before { background: var(--red); }
+  .vision-text { font-family: 'Cormorant Garamond', serif; font-size: clamp(24px, 3.5vw, 46px); font-weight: 300; font-style: italic; color: var(--cream); line-height: 1.5; margin-bottom: 40px; }
+  .vision-text strong { color: var(--red); font-style: normal; font-weight: 600; }
+  .vision-mission { display: inline-flex; align-items: center; gap: 16px; padding: 14px 36px; border: 1px solid rgba(245,239,224,0.2); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: rgba(245,239,224,0.6); }
+  .vision-mission span { color: var(--red); }
+
+  /* TEAM */
+  #team-section { background: var(--cream-dark); }
+  .patron-feature { display: grid; grid-template-columns: 300px 1fr; background: var(--white); border-left: 4px solid var(--teal); margin-bottom: 4px; overflow: hidden; }
+  .patron-sidebar { background: var(--teal); padding: 60px 40px; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; }
+  .patron-sidebar::before { content: 'R'; position: absolute; top: -30px; right: -20px; font-family: 'Cormorant Garamond', serif; font-size: 220px; font-weight: 300; color: rgba(245,239,224,0.07); line-height: 1; pointer-events: none; }
+  .patron-tag { font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: rgba(245,239,224,0.6); margin-bottom: 10px; }
+  .patron-name-large { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 600; color: var(--cream); line-height: 1.1; }
+  .patron-role-tag { margin-top: 16px; display: inline-block; background: var(--red); color: var(--white); font-size: 8px; letter-spacing: 2px; text-transform: uppercase; padding: 6px 16px; }
+  .patron-info { padding: 60px; display: flex; flex-direction: column; justify-content: center; }
+  .patron-info p { font-size: 14px; line-height: 1.95; color: var(--text-mid); margin-bottom: 20px; }
+  .patron-metrics { display: flex; gap: 48px; margin-top: 20px; padding-top: 32px; border-top: 1px solid var(--border); }
+  .patron-metric-num { font-family: 'Cormorant Garamond', serif; font-size: 44px; color: var(--teal); line-height: 1; }
+  .patron-metric-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-light); margin-top: 6px; }
+  .team-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 4px; }
+  .team-card { background: var(--white); padding: 40px 28px; position: relative; overflow: hidden; transition: box-shadow 0.3s; cursor: default; }
+  .team-card:hover { box-shadow: 0 12px 40px rgba(26,122,106,0.12); }
+  .team-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background: var(--teal); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+  .team-card:hover::after { transform: scaleX(1); }
+  .team-initial { font-family: 'Cormorant Garamond', serif; font-size: 72px; font-weight: 300; color: var(--teal-pale); line-height: 1; margin-bottom: -8px; }
+  .team-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; color: var(--text); margin-bottom: 4px; line-height: 1.2; }
+  .team-role { font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--red); margin-bottom: 20px; }
+  .team-bio { font-size: 11.5px; line-height: 1.8; color: var(--text-light); }
+
+  /* PRODUCTS */
+  #products-section { background: var(--white); }
+  .products-layout { display: grid; grid-template-columns: 220px 1fr; gap: 60px; }
+  .products-nav { display: flex; flex-direction: column; gap: 2px; }
+  .products-nav-label { font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-light); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  .prod-tab { padding: 14px 20px; font-size: 11px; letter-spacing: 1px; color: var(--text-mid); cursor: pointer; transition: all 0.25s; border-left: 3px solid transparent; }
+  .prod-tab:hover { color: var(--teal); background: var(--teal-pale); }
+  .prod-tab.active { color: var(--teal); border-left-color: var(--teal); background: var(--teal-pale); font-weight: 500; }
+  .prod-tab.import-tab.active { color: var(--red); border-left-color: var(--red); background: var(--red-pale); }
+  .prod-tab.import-tab:hover { color: var(--red); background: var(--red-pale); }
+  .products-nav-divider { font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--text-light); padding: 20px 0 12px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+  .product-panel { display: none; }
+  .product-panel.active { display: block; }
+  .panel-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: var(--text); margin-bottom: 32px; padding-bottom: 20px; border-bottom: 2px solid var(--teal); }
+  .panel-title.red-border { border-bottom-color: var(--red); }
+  .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
+  .product-row { display: flex; align-items: center; gap: 14px; padding: 14px 20px; background: var(--cream); font-size: 12.5px; color: var(--text-mid); transition: background 0.2s, color 0.2s; }
+  .product-row:hover { background: var(--teal-pale); color: var(--teal-dark); }
+  .product-row.red-hover:hover { background: var(--red-pale); color: var(--red-dark); }
+  .product-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+
+  /* CONSULTING */
+  #consult-section { background: var(--cream-dark); }
+  .consult-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 60px; }
+  .consult-card { background: var(--white); padding: 44px 36px; border-top: 3px solid var(--teal); transition: box-shadow 0.3s; }
+  .consult-card.red { border-top-color: var(--red); }
+  .consult-card:hover { box-shadow: 0 8px 40px rgba(0,0,0,0.08); }
+  .consult-card-icon { font-size: 32px; margin-bottom: 20px; }
+  .consult-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--text); margin-bottom: 20px; }
+  .consult-items { display: flex; flex-direction: column; gap: 10px; }
+  .consult-item { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--text-mid); }
+  .consult-item-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+  .consult-card.red .consult-item-dot { background: var(--red); }
+
+  /* DESTINATIONS */
+  #destinations-section { background: var(--teal-dark); padding: 120px 0; }
+  .dest-inner { max-width: 1400px; margin: 0 auto; padding: 0 60px; }
+  #destinations-section .section-label { color: rgba(245,239,224,0.6); }
+  #destinations-section .section-title { color: var(--cream); }
+  .dest-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; margin-top: 64px; }
+  .dest-card { background: rgba(245,239,224,0.06); border: 1px solid rgba(245,239,224,0.08); padding: 32px 20px; text-align: center; transition: all 0.3s; cursor: default; }
+  .dest-card:hover { background: rgba(245,239,224,0.12); transform: translateY(-4px); border-color: rgba(192,57,43,0.4); }
+  .dest-flag { font-size: 32px; margin-bottom: 12px; display: block; }
+  .dest-name { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--cream-dark); }
+
+  /* CONTACT */
+  #contact-section { background: var(--cream); }
+  .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .contact-left p { font-size: 14px; line-height: 1.9; color: var(--text-mid); margin-bottom: 56px; }
+  .contact-items { display: flex; flex-direction: column; gap: 28px; }
+  .contact-item { display: flex; gap: 20px; align-items: flex-start; }
+  .contact-icon { width: 44px; height: 44px; background: var(--teal); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 16px; flex-shrink: 0; }
+  .contact-icon.red-icon { background: var(--red); }
+  .contact-item-label { font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
+  .contact-item-value { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+  .contact-form { background: var(--white); padding: 60px; border-top: 4px solid var(--teal); box-shadow: 0 4px 40px rgba(0,0,0,0.06); }
+  .contact-form h3 { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: var(--text); margin-bottom: 40px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 8px; letter-spacing: 3px; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
+  .form-group input, .form-group textarea, .form-group select { width: 100%; border: 1px solid var(--border); background: var(--cream); color: var(--text); padding: 13px 16px; font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 300; transition: border-color 0.3s; outline: none; resize: none; appearance: none; }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--teal); }
+  .form-group textarea { height: 110px; }
+  .submit-btn { width: 100%; padding: 18px; background: var(--teal); border: none; color: var(--white); font-family: 'Montserrat', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; transition: background 0.3s; }
+  .submit-btn:hover { background: var(--teal-dark); }
+
+  /* FOOTER */
+  footer { background: var(--brown-dark); padding: 60px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 32px; border-top: 3px solid var(--teal); }
+  .f-logo { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 22px; letter-spacing: 5px; color: var(--teal-light); }
+  .f-name { font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(245,239,224,0.4); margin-top: 4px; }
+  .footer-tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; color: rgba(245,239,224,0.6); }
+  .footer-tagline span { color: var(--red); }
+  .footer-copy { font-size: 10px; letter-spacing: 1px; color: rgba(245,239,224,0.3); }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { opacity: 0; transform: translateX(-24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 960px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero-left { padding: 120px 24px 60px; }
+    .hero-right { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .patron-feature { grid-template-columns: 1fr; }
+    .team-cards { grid-template-columns: 1fr 1fr; }
+    .products-layout { grid-template-columns: 1fr; }
+    .products-nav { flex-direction: row; flex-wrap: wrap; }
+    .prod-tab { border-left: none; border-bottom: 3px solid transparent; padding: 10px 14px; }
+    .prod-tab.active { border-left: none; border-bottom-color: var(--teal); }
+    .consult-grid { grid-template-columns: 1fr; }
+    .dest-grid { grid-template-columns: repeat(3,1fr); }
+    .contact-layout { grid-template-columns: 1fr; }
+    .section-wrap { padding: 80px 24px; }
+    footer { padding: 40px 24px; justify-content: center; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div>
+    <div class="nav-logo-top">MPI</div>
+    <div class="nav-logo-sub">Mitra Petani Indonesia</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about-section">About</a></li>
+    <li><a href="#team-section">Leadership</a></li>
+    <li><a href="#products-section">Products</a></li>
+    <li><a href="#consult-section">Consulting</a></li>
+    <li><a href="#destinations-section">Global Reach</a></li>
+    <li><a href="#contact-section" class="nav-cta">Inquire Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero" style="max-width:100%; padding:0; margin:0;">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">Jakarta, Indonesia · Global Trade Partner</div>
+    <h1 class="hero-title">Partnering<br>with <span class="line-red">Nature</span><br>Sustainably</h1>
+    <p class="hero-desc">Indonesia's premier global trade company — exporting agricultural products, marine goods, furniture, textiles and commodities to markets across Asia, Oceania and the Middle East.</p>
+    <div class="hero-buttons">
+      <a href="#products-section" class="btn-primary">Explore Products</a>
+      <a href="#contact-section" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stats-panel">
+      <div><div class="hero-stat-number">35<span>+</span></div><div class="hero-stat-label">Years of Expertise</div></div>
+      <div><div class="hero-stat-number">5</div><div class="hero-stat-label">Global Offices</div></div>
+      <div><div class="hero-stat-number">15<span>+</span></div><div class="hero-stat-label">Export Nations</div></div>
+      <div><div class="hero-stat-number">100<span>+</span></div><div class="hero-stat-label">Product Categories</div></div>
+    </div>
+    <div class="tagline-bar">"Everything can be postponed except Agriculture"</div>
+  </div>
+</section>
+
+<!-- OFFICES STRIP -->
+<div class="offices-strip reveal">
+  <div class="offices-strip-label">Our Global Offices</div>
+  <div class="office-pills">
+    <div class="office-pill"><div class="office-pill-dot"></div>Indonesia</div>
+    <div class="office-pill"><div class="office-pill-dot"></div>Vietnam</div>
+    <div class="office-pill"><div class="office-pill-dot"></div>UAE</div>
+    <div class="office-pill"><div class="office-pill-dot"></div>Ivory Coast</div>
+    <div class="office-pill"><div class="office-pill-dot"></div>Ghana</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about-section">
+  <div class="section-wrap">
+    <div class="about-grid">
+      <div class="reveal-left">
+        <div class="section-label">About MPI</div>
+        <h2 class="section-title">Indonesia's Premier<br><em>Global Trade</em> Partner</h2>
+        <div class="teal-rule"></div>
+        <p class="about-body">PT. Mitra Petani Indonesia is an Indonesian Private Limited Company dedicated to the export of agricultural products, marine goods, textiles, garments, accessories, handicrafts, furniture, household and paper products to markets worldwide.</p>
+        <p class="about-body">Our customers span medium-scale industries, large hypermarket chains and major importers across every continent. Backed by decades of collective experience, we are driven by the values of honesty, integrity, reliability and long-standing partnerships.</p>
+        <p class="about-body">With overseas offices now established across Far East, Middle East and Africa, we enable bidirectional commodity trade at truly global scale.</p>
+      </div>
+      <div class="roles-grid reveal-right">
+        <div class="role-card"><div class="role-icon">🌱</div><h3>As Growers</h3><p>Producers of Cashew, Coconut, Banana and varieties of Beans, Nuts, Fruits, Vegetables and Herbs.</p></div>
+        <div class="role-card red-accent"><div class="role-icon">🚢</div><h3>As Exporters</h3><p>Procurement and export of Agro &amp; Farm Products, Marine Products, Textiles, Furniture and Processed Food.</p></div>
+        <div class="role-card red-accent"><div class="role-icon">🌐</div><h3>As Importers</h3><p>Import and distribution of products from around the globe for customers in Indonesia and the Middle East.</p></div>
+        <div class="role-card"><div class="role-icon">🤝</div><h3>As Consultants</h3><p>Bridging your business within and outside Indonesia with international expertise and a vast global network.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VISION BAND -->
+<div class="vision-band">
+  <div class="vision-band-inner reveal">
+    <div class="section-label">Mission &amp; Vision</div>
+    <p class="vision-text">"Food for All" — prioritizing humankind by engaging nature's wealth sustainably, with the unwavering mission that <strong>"Everything can be postponed except Agriculture."</strong></p>
+    <div class="vision-mission">Our Vision &nbsp;<span>·</span>&nbsp; Food for All &nbsp;<span>·</span>&nbsp; For All Humankind</div>
+  </div>
+</div>
+
+<!-- TEAM -->
+<div id="team-section">
+  <div class="section-wrap">
+    <div class="section-label reveal">Our Leadership</div>
+    <h2 class="section-title reveal">The Team Behind <em>MPI</em></h2>
+    <div class="patron-feature reveal" style="margin-top:48px;">
+      <div class="patron-sidebar">
+        <div class="patron-tag">Founder &amp; Patron</div>
+        <div class="patron-name-large">Raja<br>mohanan</div>
+        <div class="patron-role-tag">Pioneer Entrepreneur</div>
+      </div>
+      <div class="patron-info">
+        <p>A globally recognised specialist in Asian Trading, Procurement, Export-Import and Retail sectors, Rajamohanan brings 35 years of distinguished career experience. He served as Director of Far East Operations for the Middle East retail giant Lulu Group of Companies, and as President Director for their Indonesian Procurement &amp; Retail Companies for 28 years.</p>
+        <p>He established procurement divisions across Indonesia, China, Thailand, Vietnam, Malaysia, Philippines, Burma, Brazil and Turkey, and was instrumental in marketing Indonesia's Fine Artisanship and Small Scale Industries to the world. Under his guidance, PT. Mitra Petani Indonesia is well positioned to support any global entity seeking ventures in Far East Asia.</p>
+        <div class="patron-metrics">
+          <div><div class="patron-metric-num">35</div><div class="patron-metric-label">Years Career</div></div>
+          <div><div class="patron-metric-num">28</div><div class="patron-metric-label">Years at Lulu Group</div></div>
+          <div><div class="patron-metric-num">10+</div><div class="patron-metric-label">Countries Covered</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="team-cards reveal">
+      <div class="team-card"><div class="team-initial">JK</div><div class="team-name">Jaleel Kottay Saidumohamed</div><div class="team-role">CEO &amp; Co-Founder</div><p class="team-bio">Business Administration &amp; Commerce Master with 22 years in Indonesia. Expert in Procurement, Trading, Export, Import, Retail and Manufacturing. Established regional offices in multiple countries for Lulu Group International.</p></div>
+      <div class="team-card"><div class="team-initial">NJ</div><div class="team-name">Nithin Jayaprakash</div><div class="team-role">CFO &amp; Co-Founder</div><p class="team-bio">Chartered Accountant with 22 years across India, Malaysia and Indonesia. Proven expertise as Finance Director, CFO and Audit Manager. Alumni of Reliance Communications, Deloitte Haskins &amp; Sells, and Lulu Group.</p></div>
+      <div class="team-card"><div class="team-initial">JR</div><div class="team-name">Jeeva Rajamohanan</div><div class="team-role">Director</div><p class="team-bio">Dynamic entrepreneur applying innovative business methods. Holds NZCIT from Unitec Institute of Technology, New Zealand, and is a Certified Graphic Designer from LaSalle College, Jakarta.</p></div>
+      <div class="team-card"><div class="team-initial">CM</div><div class="team-name">Christy Mathew</div><div class="team-role">Director</div><p class="team-bio">Proactive newgen entrepreneur with creative business development acumen. Bachelor's in Communications from Pelita Harapan University and Diploma of Arts from Jakarta International College.</p></div>
+      <div class="team-card" style="grid-column:1/3;"><div class="team-initial">MZ</div><div class="team-name">Mohammad Zidni Nurtriawan</div><div class="team-role">General Manager</div><p class="team-bio">Indonesian Certified Tax Consultant and Bachelor of Economics with 20 years in Finance, Accounting, Auditing, Budgeting, Tax, SOPs and Internal Controls. Previously with Putera Sampoerna Foundation and Harita Group (Nikel Mining Corp).</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<div id="products-section">
+  <div class="section-wrap">
+    <div class="section-label reveal">Products &amp; Categories</div>
+    <h2 class="section-title reveal">What We Trade, <em>Globally</em></h2>
+    <div class="products-layout" style="margin-top:56px;">
+      <div class="products-nav reveal-left">
+        <div class="products-nav-label">Export from Indonesia</div>
+        <div class="prod-tab active" onclick="switchProd('general',this)">General Merchandise</div>
+        <div class="prod-tab" onclick="switchProd('homedecor',this)">Home Decor</div>
+        <div class="prod-tab" onclick="switchProd('food',this)">Food &amp; Beverages</div>
+        <div class="prod-tab" onclick="switchProd('marine',this)">Marine Products</div>
+        <div class="prod-tab" onclick="switchProd('agro',this)">Agro &amp; Farm</div>
+        <div class="products-nav-divider">Import to Indonesia</div>
+        <div class="prod-tab import-tab" onclick="switchProd('import',this)">Import Products</div>
+      </div>
+      <div class="reveal-right">
+        <div id="prod-general" class="product-panel active">
+          <div class="panel-title">General Merchandise &amp; Sundries</div>
+          <div class="product-grid">
+            <div class="product-row"><div class="product-dot"></div>Textile, Garment &amp; Accessories</div>
+            <div class="product-row"><div class="product-dot"></div>Soft Toys &amp; Infant Accessories</div>
+            <div class="product-row"><div class="product-dot"></div>Footwear, Ladies Bags &amp; Luggage</div>
+            <div class="product-row"><div class="product-dot"></div>Office Stationery &amp; School Supplies</div>
+            <div class="product-row"><div class="product-dot"></div>Paper &amp; Tissue Products</div>
+            <div class="product-row"><div class="product-dot"></div>Health &amp; Medical Utensils</div>
+            <div class="product-row"><div class="product-dot"></div>Silver &amp; Imitation Jewelry</div>
+            <div class="product-row"><div class="product-dot"></div>Cosmetics &amp; Perfumes</div>
+            <div class="product-row"><div class="product-dot"></div>Bath, Beauty &amp; Washing Soap</div>
+            <div class="product-row"><div class="product-dot"></div>Charcoal &amp; Briquettes</div>
+          </div>
+        </div>
+        <div id="prod-homedecor" class="product-panel">
+          <div class="panel-title">Home Decor &amp; Furnishings</div>
+          <div class="product-grid">
+            <div class="product-row"><div class="product-dot"></div>Indoor &amp; Outdoor Furniture</div>
+            <div class="product-row"><div class="product-dot"></div>Handicraft &amp; Calligraphy</div>
+            <div class="product-row"><div class="product-dot"></div>Wooden Crafts &amp; Accessories</div>
+            <div class="product-row"><div class="product-dot"></div>Bed &amp; Linen</div>
+            <div class="product-row"><div class="product-dot"></div>Crockery &amp; Glassware</div>
+            <div class="product-row"><div class="product-dot"></div>Plasticware &amp; Kitchenware</div>
+            <div class="product-row"><div class="product-dot"></div>Cleaning &amp; Utensils</div>
+            <div class="product-row"><div class="product-dot"></div>Plywood &amp; Veneer</div>
+          </div>
+        </div>
+        <div id="prod-food" class="product-panel">
+          <div class="panel-title">Food &amp; Beverages</div>
+          <div class="product-grid">
+            <div class="product-row"><div class="product-dot"></div>Tea Leaf &amp; Tea Powder</div>
+            <div class="product-row"><div class="product-dot"></div>Biscuits, Wafers &amp; Butter Cookies</div>
+            <div class="product-row"><div class="product-dot"></div>Chocolates &amp; Candies</div>
+            <div class="product-row"><div class="product-dot"></div>Dry Fruits, Chips &amp; Snacks</div>
+            <div class="product-row"><div class="product-dot"></div>Noodles</div>
+            <div class="product-row"><div class="product-dot"></div>Honey &amp; Honey Products</div>
+          </div>
+        </div>
+        <div id="prod-marine" class="product-panel">
+          <div class="panel-title">Marine Products</div>
+          <div class="product-grid">
+            <div class="product-row"><div class="product-dot"></div>Fresh, Frozen &amp; Dry Fish</div>
+            <div class="product-row"><div class="product-dot"></div>Seaweed</div>
+            <div class="product-row"><div class="product-dot"></div>Sea Cucumber</div>
+          </div>
+        </div>
+        <div id="prod-agro" class="product-panel">
+          <div class="panel-title">Agro &amp; Farm Products</div>
+          <div class="product-grid">
+            <div class="product-row"><div class="product-dot"></div>Dried Raw Cashewnuts in Shell</div>
+            <div class="product-row"><div class="product-dot"></div>Cashew Kernel &amp; Cashew Husk</div>
+            <div class="product-row"><div class="product-dot"></div>Dutch Almond / Kenari, Candle Nut</div>
+            <div class="product-row"><div class="product-dot"></div>Coffee Beans &amp; Coffee Powder</div>
+            <div class="product-row"><div class="product-dot"></div>Cocoa Beans &amp; Cocoa Powder</div>
+            <div class="product-row"><div class="product-dot"></div>Fresh Coconut, Tender Coconut, Copra</div>
+            <div class="product-row"><div class="product-dot"></div>Desiccated Coconut &amp; Coconut Oil</div>
+            <div class="product-row"><div class="product-dot"></div>Virgin Coconut Oil</div>
+            <div class="product-row"><div class="product-dot"></div>Cassia (Cinnamon), Mace &amp; Nutmeg</div>
+            <div class="product-row"><div class="product-dot"></div>Clove (all grades)</div>
+            <div class="product-row"><div class="product-dot"></div>Black, White &amp; Long Pepper</div>
+            <div class="product-row"><div class="product-dot"></div>Palm Oil &amp; RBD Cooking Oil</div>
+            <div class="product-row"><div class="product-dot"></div>Vanilla Products (Sticks, Extract, Paste)</div>
+            <div class="product-row"><div class="product-dot"></div>Essential Oils &amp; Dry Leaves</div>
+            <div class="product-row"><div class="product-dot"></div>Tapioca &amp; Tapioca Starch</div>
+            <div class="product-row"><div class="product-dot"></div>Sago (Powder, Starch, Sugar, Snacks)</div>
+            <div class="product-row"><div class="product-dot"></div>Gum Damar, Gum Copal &amp; Stiklac</div>
+            <div class="product-row"><div class="product-dot"></div>Fresh Fruits, Vegetables &amp; Flowers</div>
+            <div class="product-row"><div class="product-dot"></div>Poultry Eggs</div>
+          </div>
+        </div>
+        <div id="prod-import" class="product-panel">
+          <div class="panel-title red-border">Import Products to Indonesia</div>
+          <div class="product-grid">
+            <div class="product-row red-hover"><div class="product-dot" style="background:var(--red)"></div>Almond, Pistachio &amp; Walnut</div>
+            <div class="product-row red-hover"><div class="product-dot" style="background:var(--red)"></div>Macadamia Nut &amp; Chestnut</div>
+            <div class="product-row red-hover"><div class="product-dot" style="background:var(--red)"></div>Raisins, Dry Berries &amp; Dates</div>
+            <div class="product-row red-hover"><div class="product-dot" style="background:var(--red)"></div>Sesame, Pumpkin &amp; Cumin Seeds</div>
+            <div class="product-row red-hover"><div class="product-dot" style="background:var(--red)"></div>Chia Seeds, Fennel &amp; Fenugreek</div>
+            <div class="product-row red-hover"><div class="product-dot" style="background:var(--red)"></div>Chick Peas &amp; Lentils</div>
+            <div class="product-row red-hover"><div class="product-dot" style="background:var(--red)"></div>Basmati, Glutinous &amp; Jasmine Rice</div>
+            <div class="product-row red-hover"><div class="product-dot" style="background:var(--red)"></div>Onion, Garlic &amp; Dry Chilli</div>
+            <div class="product-row red-hover"><div class="product-dot" style="background:var(--red)"></div>Indian Cardamom &amp; Star Anise</div>
+            <div class="product-row red-hover"><div class="product-dot" style="background:var(--red)"></div>Safflower &amp; Coriander</div>
+            <div class="product-row red-hover"><div class="product-dot" style="background:var(--red)"></div>Essential Oils &amp; Natural Food Colours</div>
+            <div class="product-row red-hover"><div class="product-dot" style="background:var(--red)"></div>Floral, Fruit &amp; Herbal Extracts</div>
+            <div class="product-row red-hover"><div class="product-dot" style="background:var(--red)"></div>Oleoresins &amp; Seasoning Blends</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONSULTING -->
+<div id="consult-section">
+  <div class="section-wrap">
+    <div class="section-label reveal">Project Consulting</div>
+    <h2 class="section-title reveal">Consultation &amp; <em>Implementation</em></h2>
+    <div class="consult-grid">
+      <div class="consult-card reveal"><div class="consult-card-icon">🛸</div><h3>Advanced Technologies</h3><div class="consult-items"><div class="consult-item"><div class="consult-item-dot"></div>Aerospace &amp; Defence Consultancy</div><div class="consult-item"><div class="consult-item-dot"></div>Space IT &amp; Telecommunications</div><div class="consult-item"><div class="consult-item-dot"></div>Artificial Intelligence &amp; IoT</div><div class="consult-item"><div class="consult-item-dot"></div>Sustainable Energy Solutions</div></div></div>
+      <div class="consult-card red reveal"><div class="consult-card-icon">🌿</div><h3>Agriculture &amp; Processing</h3><div class="consult-items"><div class="consult-item"><div class="consult-item-dot" style="background:var(--red)"></div>Plantation Development</div><div class="consult-item"><div class="consult-item-dot" style="background:var(--red)"></div>Nut Food Processing</div><div class="consult-item"><div class="consult-item-dot" style="background:var(--red)"></div>Seafood Processing</div><div class="consult-item"><div class="consult-item-dot" style="background:var(--red)"></div>Integrated Coconut Processing Plant</div><div class="consult-item"><div class="consult-item-dot" style="background:var(--red)"></div>Food Processing Machineries</div></div></div>
+      <div class="consult-card reveal"><div class="consult-card-icon">🏗️</div><h3>Industry &amp; Resources</h3><div class="consult-items"><div class="consult-item"><div class="consult-item-dot"></div>Coal and Iron Ore Mining</div><div class="consult-item"><div class="consult-item-dot"></div>Natural Asphalt</div><div class="consult-item"><div class="consult-item-dot"></div>Timber &amp; Wood Working Processing</div><div class="consult-item"><div class="consult-item-dot"></div>Heavy Equipment Spare Parts</div><div class="consult-item"><div class="consult-item-dot"></div>Furniture &amp; Furnishings</div></div></div>
+      <div class="consult-card red reveal"><div class="consult-card-icon">🏥</div><h3>Healthcare &amp; Wellness</h3><div class="consult-items"><div class="consult-item"><div class="consult-item-dot" style="background:var(--red)"></div>Pharma, Medicines &amp; Health Care</div><div class="consult-item"><div class="consult-item-dot" style="background:var(--red)"></div>Natural &amp; Holistic Medicines</div><div class="consult-item"><div class="consult-item-dot" style="background:var(--red)"></div>Wellness &amp; Wellbeing</div></div></div>
+      <div class="consult-card reveal"><div class="consult-card-icon">🎓</div><h3>Education &amp; Hospitality</h3><div class="consult-items"><div class="consult-item"><div class="consult-item-dot"></div>Higher Education Institutions</div><div class="consult-item"><div class="consult-item-dot"></div>Hospitality Projects</div></div></div>
+      <div class="consult-card red reveal"><div class="consult-card-icon">🛒</div><h3>Retail &amp; Commerce</h3><div class="consult-items"><div class="consult-item"><div class="consult-item-dot" style="background:var(--red)"></div>Retail Concept Stores</div><div class="consult-item"><div class="consult-item-dot" style="background:var(--red)"></div>Convenient Stores</div><div class="consult-item"><div class="consult-item-dot" style="background:var(--red)"></div>Supermarket Development</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- DESTINATIONS -->
+<div id="destinations-section">
+  <div class="dest-inner">
+    <div class="section-label reveal">Export Destinations</div>
+    <h2 class="section-title reveal">Our Global <em style="color:var(--teal-light);">Reach</em></h2>
+    <p style="font-size:13px; color:rgba(245,239,224,0.55); margin-top:12px;" class="reveal">Products from Indonesia delivered to 15+ markets across Asia Pacific and the Middle East.</p>
+    <div class="dest-grid reveal">
+      <div class="dest-card"><span class="dest-flag">🇮🇳</span><div class="dest-name">India</div></div>
+      <div class="dest-card"><span class="dest-flag">🇵🇰</span><div class="dest-name">Pakistan</div></div>
+      <div class="dest-card"><span class="dest-flag">🇧🇩</span><div class="dest-name">Bangladesh</div></div>
+      <div class="dest-card"><span class="dest-flag">🇳🇵</span><div class="dest-name">Nepal</div></div>
+      <div class="dest-card"><span class="dest-flag">🇱🇰</span><div class="dest-name">Sri Lanka</div></div>
+      <div class="dest-card"><span class="dest-flag">🇨🇳</span><div class="dest-name">China</div></div>
+      <div class="dest-card"><span class="dest-flag">🇻🇳</span><div class="dest-name">Vietnam</div></div>
+      <div class="dest-card"><span class="dest-flag">🇹🇭</span><div class="dest-name">Thailand</div></div>
+      <div class="dest-card"><span class="dest-flag">🇸🇬</span><div class="dest-name">Singapore</div></div>
+      <div class="dest-card"><span class="dest-flag">🇲🇾</span><div class="dest-name">Malaysia</div></div>
+      <div class="dest-card"><span class="dest-flag">🇦🇺</span><div class="dest-name">Australia</div></div>
+      <div class="dest-card"><span class="dest-flag">🇳🇿</span><div class="dest-name">New Zealand</div></div>
+      <div class="dest-card"><span class="dest-flag">🇫🇯</span><div class="dest-name">Fiji</div></div>
+      <div class="dest-card"><span class="dest-flag">🏝️</span><div class="dest-name">Pacific Islands</div></div>
+      <div class="dest-card"><span class="dest-flag">🌙</span><div class="dest-name">Middle East</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact-section">
+  <div class="section-wrap">
+    <div class="contact-layout">
+      <div class="reveal-left">
+        <div class="section-label">Contact Us</div>
+        <h2 class="section-title">Let's Build<br>Something <em>Together</em></h2>
+        <div class="teal-rule"></div>
+        <p>We share a deep bond with our farmers and suppliers around the globe — enabling us to deliver any quantity of the products of your choice, at any time, without delay.</p>
+        <div class="contact-items">
+          <div class="contact-item"><div class="contact-icon">📍</div><div><div class="contact-item-label">Head Office</div><div class="contact-item-value">Office Citra Towers, North Tower Floor 18.B Unit J<br>Jl. Casa No. 170, Jl. Benyamin Sueb Kav. A6<br>Kemayoran, Central Jakarta 10630, Indonesia</div></div></div>
+          <div class="contact-item"><div class="contact-icon red-icon">📞</div><div><div class="contact-item-label">Phone &amp; WhatsApp</div><div class="contact-item-value">+62 21 397 111 58 / +62 21 397 111 59<br>+62 811 10 41 81</div></div></div>
+          <div class="contact-item"><div class="contact-icon">✉️</div><div><div class="contact-item-label">Email</div><div class="contact-item-value">mpi@mitrapetaniindonesia.com<br>mitrapetani.indo@gmail.com</div></div></div>
+          <div class="contact-item"><div class="contact-icon red-icon">🌐</div><div><div class="contact-item-label">Website</div><div class="contact-item-value">www.mitrapetaniindonesia.com</div></div></div>
+        </div>
+      </div>
+      <div class="contact-form reveal-right">
+        <h3>Send an Inquiry</h3>
+        <div class="form-group"><label>Full Name</label><input type="text" placeholder="Your full name"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Email</label><input type="email" placeholder="email@company.com"></div>
+          <div class="form-group"><label>Country</label><input type="text" placeholder="Your country"></div>
+        </div>
+        <div class="form-group"><label>Area of Interest</label><select><option value="">Select a category</option><option>Agro &amp; Farm Exports</option><option>Marine Products</option><option>General Merchandise</option><option>Home Decor &amp; Furniture</option><option>Import to Indonesia</option><option>Project Consultation</option><option>Other</option></select></div>
+        <div class="form-group"><label>Message</label><textarea placeholder="Describe your requirements…"></textarea></div>
+        <button class="submit-btn">Send Inquiry →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div><div class="f-logo">MPI</div><div class="f-name">PT. Mitra Petani Indonesia</div></div>
+  <div class="footer-tagline">Partnering with <span>Nature</span> Sustainably</div>
+  <div class="footer-copy">© 2024 PT. Mitra Petani Indonesia. All rights reserved.</div>
+</footer>
+
+<script>
+  function switchProd(id, el) {
+    document.querySelectorAll('.product-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('prod-' + id).classList.add('active');
+    document.querySelectorAll('.prod-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+  }
+  const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => obs.observe(el));
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.boxShadow = window.scrollY > 60 ? '0 2px 24px rgba(0,0,0,0.1)' : 'none';
+  });
+</script>
+</body>
+</html>
